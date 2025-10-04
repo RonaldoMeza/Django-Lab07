@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .registros-header {
+        color: #d4af37;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border-bottom: 3px solid #d4af37;
+        padding-bottom: 15px;
+    }
+
+    .registros-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .registro-item {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+
+    .registro-item:hover {
+        background: rgba(0, 0, 0, 0.6);
+        border-color: #d4af37;
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .registro-info {
+        color: #ffffff;
+        flex: 1;
+    }
+
+    .registro-info strong {
+        color: #d4af37;
+    }
+
+    .btn-eliminar {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-eliminar:hover {
+        background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        color: #ffffff;
+    }
+
+    .empty-message {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        padding: 40px;
+        font-size: 1.1rem;
+    }
+</style>
+
+<h1 class="registros-header">Registros</h1>
+
+{% if registros %}
+    <ul class="registros-list">
+        {% for r in registros %}
+        <li class="registro-item">
+            <div class="registro-info">
+                <strong>{{ r.usuario }}</strong> — {{ r.evento }} — <span style="color: rgba(255, 255, 255, 0.7);">{{ r.fecha_registro }}</span>
+            </div>
+            <a href="{% url 'gestion:registro_eliminar' r.pk %}" class="btn-eliminar">Eliminar</a>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="empty-message">No hay registros disponibles</p>
+{% endif %}
+
+{% endblock %}

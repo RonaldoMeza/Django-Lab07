@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .detail-container {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 15px;
+        padding: 40px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .detail-header {
+        color: #d4af37;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+        border-bottom: 3px solid #d4af37;
+        padding-bottom: 15px;
+    }
+
+    .detail-info {
+        color: #ffffff;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+
+    .detail-info strong {
+        color: #d4af37;
+        font-weight: 600;
+    }
+
+    .detail-descripcion {
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 4px solid #d4af37;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 20px 0;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .actions-container {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    .btn-inscribirse {
+        background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+        color: #000000;
+    }
+
+    .btn-inscribirse:hover {
+        background: linear-gradient(135deg, #f4d03f 0%, #d4af37 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        color: #000000;
+    }
+
+    .btn-editar {
+        background: rgba(255, 255, 255, 0.1);
+        color: #d4af37;
+        border: 2px solid #d4af37;
+    }
+
+    .btn-editar:hover {
+        background: rgba(212, 175, 55, 0.2);
+        border-color: #f4d03f;
+        color: #f4d03f;
+        transform: translateY(-2px);
+    }
+
+    .btn-eliminar {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: #ffffff;
+    }
+
+    .btn-eliminar:hover {
+        background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        color: #ffffff;
+    }
+
+    .inscritos-highlight {
+        background: rgba(212, 175, 55, 0.2);
+        border: 1px solid #d4af37;
+        color: #d4af37;
+        padding: 10px 20px;
+        border-radius: 10px;
+        display: inline-block;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="detail-container">
+    <h1 class="detail-header">{{ evento.titulo }}</h1>
+    
+    <div class="detail-descripcion">
+        {{ evento.descripcion }}
+    </div>
+
+    <p class="detail-info"><strong>Organizador:</strong> {{ evento.organizador }}</p>
+    <p class="detail-info"><strong>Fecha:</strong> {{ evento.fecha_inicio }} - {{ evento.fecha_fin }}</p>
+    <p class="detail-info">
+        <span class="inscritos-highlight">Inscritos: {{ evento.inscritos_count }}</span>
+    </p>
+
+    <div class="actions-container">
+        <a href="{% url 'gestion:inscribirse_evento' evento.pk %}" class="btn-action btn-inscribirse">Inscribirse</a>
+        <a href="{% url 'gestion:evento_editar' evento.pk %}" class="btn-action btn-editar">Editar</a>
+        <a href="{% url 'gestion:evento_eliminar' evento.pk %}" class="btn-action btn-eliminar">Eliminar</a>
+    </div>
+</div>
+
+{% endblock %}

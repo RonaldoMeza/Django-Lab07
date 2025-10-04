@@ -1,0 +1,98 @@
+<!-- templates/registration/login.html -->
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+<style>
+    .login-card {
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .login-card h3 {
+        color: #d4af37;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    .form-label {
+        color: #d4af37;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 8px;
+        color: #ffffff;
+        padding: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #d4af37;
+        box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        color: #ffffff;
+    }
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+        border: none;
+        border-radius: 8px;
+        color: #000000;
+        font-weight: bold;
+        padding: 12px 30px;
+        width: 100%;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #f4d03f 0%, #d4af37 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .errorlist {
+        background: rgba(220, 53, 69, 0.2);
+        border-left: 3px solid #dc3545;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        color: #ffffff;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="login-card">
+            <h3 class="mb-3">Iniciar sesión</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="mb-3">
+                    <label for="id_username" class="form-label">Usuario</label>
+                    {{ form.username }}
+                </div>
+                <div class="mb-3">
+                    <label for="id_password" class="form-label">Contraseña</label>
+                    {{ form.password }}
+                </div>
+                <button class="btn btn-primary" type="submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

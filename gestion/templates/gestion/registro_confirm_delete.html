@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Anular inscripción{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="h4 mb-3">Anular inscripción</h1>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <p>¿Deseas anular tu inscripción en el evento:</p>
+                <p class="fw-bold mb-0">{{ object.evento.titulo }}</p>
+                <p class="text-muted mb-0">Inscrito: {{ object.usuario }}</p>
+                <p class="text-muted">Fecha de inscripción: {{ object.fecha_registro|date:"d/m/Y H:i" }}</p>
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, anular inscripción</button>
+            <a class="btn btn-secondary" href="{% url 'gestion:registros_list' %}">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

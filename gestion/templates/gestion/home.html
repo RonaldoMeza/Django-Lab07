@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .home-header {
+        color: #d4af37;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border-bottom: 3px solid #d4af37;
+        padding-bottom: 15px;
+    }
+
+    .eventos-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .evento-item {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .evento-item:hover {
+        background: rgba(0, 0, 0, 0.6);
+        border-color: #d4af37;
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .evento-link {
+        color: #d4af37;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .evento-link:hover {
+        color: #f4d03f;
+        text-decoration: underline;
+    }
+
+    .evento-fecha {
+        color: rgba(255, 255, 255, 0.7);
+        margin-left: 10px;
+        font-size: 0.95rem;
+    }
+
+    .empty-message {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        padding: 40px;
+        font-size: 1.1rem;
+        font-style: italic;
+    }
+</style>
+
+<h1 class="home-header">Próximos eventos</h1>
+
+<ul class="eventos-list">
+    {% for e in proximos %}
+    <li class="evento-item">
+        <a href="{% url 'gestion:evento_detalle' e.pk %}" class="evento-link">{{ e.titulo }}</a>
+        <span class="evento-fecha">— {{ e.fecha_inicio }}</span>
+    </li>
+    {% empty %}
+    <li class="empty-message">No hay eventos próximos</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
